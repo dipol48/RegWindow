@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">RegWindow</title>
+  <defs>
+    <radialGradient id="cyan" cx="0" cy="0" r="1" gradientTransform="translate(90 80) rotate(45) scale(360)">
+      <stop stop-color="#00e5ff" stop-opacity=".55"/><stop offset="1" stop-color="#00e5ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pink" cx="0" cy="0" r="1" gradientTransform="translate(440 440) rotate(-135) scale(330)">
+      <stop stop-color="#ff23be" stop-opacity=".45"/><stop offset="1" stop-color="#ff23be" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="#0a0a0c"/>
+  <rect width="512" height="512" rx="116" fill="url(#cyan)"/>
+  <rect width="512" height="512" rx="116" fill="url(#pink)"/>
+  <rect x="36" y="36" width="440" height="440" rx="96" fill="#141519" stroke="#464a50" stroke-width="5"/>
+  <rect x="138" y="123" width="236" height="236" rx="28" fill="none" stroke="#00f06e" stroke-width="14"/>
+  <path d="M138 200h236" stroke="#00f06e" stroke-width="12"/>
+  <circle cx="183" cy="161" r="10" fill="#fafaf8"/>
+  <path d="M205 410h102" stroke="#00e5ff" stroke-width="12" stroke-linecap="round"/>
+</svg>
