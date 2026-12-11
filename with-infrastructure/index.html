@@ -15,39 +15,11 @@
   <body>
     <a class="skip-link" href="#login-form">Перейти к форме входа</a>
     <div class="ambient-glow" aria-hidden="true"></div>
-    <div class="snowfall" id="snowfall" aria-hidden="true"></div>
 
     <div class="page-shell">
-      <header class="site-header">
-        <a class="brand" href="./" aria-label="RegWindow — на главную">REG<span>//</span>WINDOW</a>
-        <p class="header-status">
-          <span class="status-dot" aria-hidden="true"></span> LOCAL / DEMO
-        </p>
-      </header>
-
       <main class="auth-layout">
-        <section class="intro" aria-labelledby="intro-title">
-          <p class="eyebrow">УЧЕБНЫЙ ПРОЕКТ · ДОСТУП БЕЗ ЛИШНЕГО ШУМА</p>
-          <h1 id="intro-title">Твой доступ.<br /><span>Твои правила.</span></h1>
-          <p class="intro-copy">
-            Небольшая форма с продуманными состояниями: от первого символа до успешного входа.
-            Работает с клавиатурой, на телефоне и без анимации.
-          </p>
-          <div class="terminal-line" aria-label="Состояние демонстрационной системы">
-            <span>SESSION</span>
-            <span class="terminal-value" id="session-state"
-              >READY<span class="cursor" aria-hidden="true">_</span></span
-            >
-          </div>
-          <button class="demo-credentials" id="fill-demo" type="button">
-            <span>Заполнить демо-данные</span>
-            <code>demo@regwindow.ru · Neon2026!</code>
-          </button>
-        </section>
-
         <section class="auth-panel" aria-labelledby="login-title">
           <div class="panel-heading">
-            <p class="eyebrow">SECURE CHANNEL</p>
             <h2 id="login-title">Вход в аккаунт</h2>
             <p>Выберите способ или используйте демонстрационную пару логин-пароль.</p>
           </div>
@@ -123,10 +95,6 @@
               </div>
 
               <div class="form-options">
-                <label class="remember-option" for="remember">
-                  <input id="remember" name="remember" type="checkbox" />
-                  <span>Сохранять сессию</span>
-                </label>
                 <button class="text-button" id="forgot-button" type="button">Забыли пароль?</button>
               </div>
 
@@ -168,32 +136,10 @@
               Завершить сессию
             </button>
           </section>
-
-          <p class="privacy-note">
-            Пароль используется только для проверки и нигде не сохраняется.
-          </p>
         </section>
       </main>
-
-      <footer class="site-footer">
-        <span>RegWindow · 2026</span>
-        <div class="footer-actions">
-          <button class="text-button" id="snow-toggle" type="button" aria-pressed="false">
-            Включить снег
-          </button>
-          <button class="text-button" id="help-button" type="button">Справка</button>
-        </div>
-      </footer>
     </div>
 
-    <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
-      <p class="eyebrow">QUICK START</p>
-      <h2 id="help-title">Демо-доступ</h2>
-      <p>Почта: <code>demo@regwindow.ru</code></p>
-      <p>Пароль: <code>Neon2026!</code></p>
-      <p>Вход через соцсети — демонстрационная заглушка, внешние сервисы не вызываются.</p>
-      <form method="dialog"><button class="primary-button" type="submit">Понятно</button></form>
-    </dialog>
     <noscript
       ><p class="noscript-message">Для проверки данных и входа включите JavaScript.</p></noscript
     >

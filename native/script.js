@@ -10,12 +10,10 @@ const byId = (id) => document.getElementById(id);
 const form = byId("login-form");
 const emailInput = byId("email");
 const passwordInput = byId("password");
-const rememberInput = byId("remember");
 const loginButton = byId("login-button");
 const formMessage = byId("form-message");
 const successPanel = byId("success-panel");
 const authContent = byId("auth-content");
-const sessionState = byId("session-state");
 
 function validateEmail(value) {
   const email = value.trim();
@@ -65,12 +63,10 @@ function setLoading(isLoading) {
   loginButton.setAttribute("aria-busy", String(isLoading));
 }
 
-function saveEmail(email, remember) {
+function saveEmail(email) {
   try {
     localStorage.removeItem(STORAGE_KEY);
-    sessionStorage.removeItem(STORAGE_KEY);
-    const storage = remember ? localStorage : sessionStorage;
-    storage.setItem(STORAGE_KEY, email);
+    sessionStorage.setItem(STORAGE_KEY, email);
   } catch {
     showMessage("Вход выполнен, но браузер запретил сохранение почты.", "info");
   }
@@ -78,10 +74,8 @@ function saveEmail(email, remember) {
 
 function restoreEmail() {
   try {
-    const persistentEmail = localStorage.getItem(STORAGE_KEY);
-    const sessionEmail = sessionStorage.getItem(STORAGE_KEY);
-    if (persistentEmail) rememberInput.checked = true;
-    return persistentEmail || sessionEmail || "";
+    localStorage.removeItem(STORAGE_KEY);
+    return sessionStorage.getItem(STORAGE_KEY) || "";
   } catch {
     return "";
   }
@@ -108,7 +102,6 @@ function showSuccess(email) {
   byId("current-user").textContent = email;
   authContent.hidden = true;
   successPanel.hidden = false;
-  sessionState.textContent = "ONLINE";
   successPanel.focus();
   createConfetti();
 }
@@ -131,13 +124,13 @@ async function handleSubmit(event) {
   setLoading(false);
 
   if (!isValid) {
-    showMessage("Пара не совпала. Нажмите «Заполнить демо-данные» и повторите вход.", "error");
+    showMessage("Пара не совпала. Проверьте демо-данные и повторите вход.", "error");
     shakeForm();
     passwordInput.select();
     return;
   }
 
-  saveEmail(email, rememberInput.checked);
+  saveEmail(email);
   showSuccess(email);
 }
 
@@ -150,8 +143,7 @@ function handleLogout() {
   passwordInput.value = "";
   successPanel.hidden = true;
   authContent.hidden = false;
-  sessionState.textContent = "READY";
-  showMessage("Сессия завершена. Сохранённая почта осталась только при вашем согласии.");
+  showMessage("Сессия завершена.");
   emailInput.focus();
 }
 
@@ -159,19 +151,6 @@ const handleFieldInput = (input, errorId) => {
   setFieldError(input, byId(errorId), "");
   showMessage("");
 };
-
-function createSnow() {
-  const container = byId("snowfall");
-  if (container.childElementCount) return;
-  for (let index = 0; index < 24; index += 1) {
-    const flake = document.createElement("span");
-    flake.style.setProperty("--snow-x", `${(index * 41) % 100}%`);
-    flake.style.setProperty("--snow-size", `${2 + (index % 4)}px`);
-    flake.style.setProperty("--snow-duration", `${7 + (index % 6)}s`);
-    flake.style.setProperty("--snow-delay", `${-index * 0.45}s`);
-    container.append(flake);
-  }
-}
 
 form.addEventListener("submit", handleSubmit);
 emailInput.addEventListener("input", () => handleFieldInput(emailInput, "email-error"));
@@ -186,16 +165,6 @@ byId("password-toggle").addEventListener("click", (event) => {
   button.setAttribute("aria-pressed", String(showPassword));
 });
 
-byId("fill-demo").addEventListener("click", () => {
-  emailInput.value = DEMO_CREDENTIALS.email;
-  passwordInput.value = DEMO_CREDENTIALS.password;
-  rememberInput.checked = true;
-  setFieldError(emailInput, byId("email-error"), "");
-  setFieldError(passwordInput, byId("password-error"), "");
-  showMessage("Демо-данные заполнены. Можно входить.", "success");
-  loginButton.focus();
-});
-
 document.querySelectorAll("[data-provider]").forEach((button) => {
   button.addEventListener("click", () => {
     showMessage(`${button.dataset.provider}: внешний вход не подключён в учебной демоверсии.`);
@@ -206,16 +175,4 @@ byId("forgot-button").addEventListener("click", () => {
   showMessage("Для демо используйте пароль Neon2026! — восстановление не отправляет письма.");
 });
 
-byId("help-button").addEventListener("click", () => byId("help-dialog").showModal());
-
-byId("snow-toggle").addEventListener("click", (event) => {
-  createSnow();
-  const button = event.currentTarget;
-  const enabled = button.getAttribute("aria-pressed") !== "true";
-  button.setAttribute("aria-pressed", String(enabled));
-  button.textContent = enabled ? "Выключить снег" : "Включить снег";
-  byId("snowfall").classList.toggle("is-active", enabled);
-});
-
 emailInput.value = restoreEmail();
-if (emailInput.value) sessionState.textContent = "EMAIL SAVED";
