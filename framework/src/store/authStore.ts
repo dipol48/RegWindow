@@ -34,7 +34,7 @@ export const useAuthStore = create<AuthState>((set) => ({
     if (!result.ok) {
       set({
         status: "error",
-        message: "Пара не совпала. Заполните демо-данные и повторите вход.",
+        message: "Пара не совпала. Проверьте демо-данные и повторите вход.",
         usedFallback: result.usedFallback,
       });
       return false;

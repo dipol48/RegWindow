@@ -25,9 +25,7 @@ export function HelpPage() {
           <code>{MISSING_API_ENDPOINT}</code>. Ошибка перехватывается, после чего включается
           локальная проверка.
         </p>
-        <p className="help-copy">
-          Вход через соцсети — демонстрационная заглушка. Снег включается в подвале страницы.
-        </p>
+        <p className="help-copy">Вход через соцсети — демонстрационная заглушка.</p>
         <Link className="primary-button" to="/">
           Вернуться ко входу
         </Link>
